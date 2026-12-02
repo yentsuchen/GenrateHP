@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>堅瑞電子｜Genrate Technologies</title>
+    <meta name="description" content="堅瑞電子提供嵌入式儲存、NAND Flash 控制器、功率半導體與工業 DRAM 等電子零組件及技術解決方案。" />
+    <script type="module" crossorigin src="/js/main-C5O8eUM5.js?v=8"></script>
+    <link rel="modulepreload" crossorigin href="/js/x-DJVV9WVa.js">
+    <link rel="stylesheet" crossorigin href="/css/x-CZ1L9Wml.css">
+    <style>
+      /* Hide the removed Hero CTA while keeping the About Us navigation link. */
+      a[href="#about"].inline-flex {
+        display: none !important;
+      }
+    </style>
+    <script>
+      const updateFooterAboutLink = () => {
+        const aboutLink = Array.from(document.querySelectorAll("a[href='#']")).find(
+          (link) => link.textContent.trim() === "About Us"
+        );
+        if (aboutLink) aboutLink.href = "#about";
+
+        const solutionsLink = Array.from(document.querySelectorAll("a[href='#']")).find(
+          (link) => link.textContent.trim() === "Our Solutions"
+        );
+        if (solutionsLink) solutionsLink.href = "#solutions";
+      };
+      document.addEventListener("DOMContentLoaded", () => {
+        updateFooterAboutLink();
+        new MutationObserver(updateFooterAboutLink).observe(document.body, {
+          childList: true,
+          subtree: true,
+        });
+      });
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
