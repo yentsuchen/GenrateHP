@@ -25,6 +25,11 @@
           (link) => link.textContent.trim() === "Our Solutions"
         );
         if (solutionsLink) solutionsLink.href = "#solutions";
+
+        const environmentLink = Array.from(document.querySelectorAll("a[href='#']")).find(
+          (link) => link.textContent.trim() === "Efforts for the Environment"
+        );
+        if (environmentLink) environmentLink.href = "efforts-environment.html";
       };
       document.addEventListener("DOMContentLoaded", () => {
         updateFooterAboutLink();
