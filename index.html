@@ -30,6 +30,12 @@
           (link) => link.textContent.trim() === "Efforts for the Environment"
         );
         if (environmentLink) environmentLink.href = "efforts-environment.html";
+
+        document.querySelectorAll("a[href='#']").forEach((link) => {
+          if (link.textContent.trim() === "Management Philosophy") {
+            link.href = "management-philosophy.html";
+          }
+        });
       };
       document.addEventListener("DOMContentLoaded", () => {
         updateFooterAboutLink();
