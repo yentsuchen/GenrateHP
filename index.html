@@ -44,6 +44,25 @@
           subtree: true,
         });
       });
+
+      // The page is rendered by JS, so the browser cannot jump to #about etc.
+      // on its own when arriving from a subpage. Scroll there once the section exists.
+      window.addEventListener("load", () => {
+        const id = decodeURIComponent(location.hash.slice(1));
+        if (!id) return;
+        let tries = 0;
+        const go = () => {
+          const target = document.getElementById(id);
+          if (!target) {
+            if (++tries < 50) setTimeout(go, 100);
+            return;
+          }
+          const nav = document.querySelector("nav");
+          const offset = nav ? nav.getBoundingClientRect().height : 0;
+          window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - offset });
+        };
+        go();
+      });
     </script>
   </head>
   <body>
